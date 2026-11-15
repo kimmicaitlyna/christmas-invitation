@@ -1,32 +1,55 @@
 
-/* ============================= */
-/* LANDING PAGE / OPENING */
-/* ============================= */
+/* ========================================
+   GLOBAL
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+    color: white;
+}
+
+video {
+    display: block;
+}
+
+/* ========================================
+   LANDING PAGE / OPENING
+======================================== */
 
 .opening {
     position: relative;
     min-height: 100vh;
+    min-height: 100svh;
     width: 100%;
     overflow: hidden;
 
-    /* Layout */
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 
-    /* Styling */
     text-align: center;
-    padding: 30px;
+    padding: clamp(20px, 5vw, 50px);
     color: white;
     line-height: 1.5;
 }
 
-/* VIDEO BACKGROUND */
+/* Video Background */
+
 #video-bg {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
 
     width: 100%;
     height: 100%;
@@ -34,12 +57,13 @@
     object-fit: cover;
     object-position: center;
 
-    transform: scale(1.1);
+    transform: scale(1.05);
     opacity: 0.7;
     z-index: 0;
 }
 
-/* DARK OVERLAY */
+/* Dark Overlay */
+
 .opening::before {
     content: "";
     position: absolute;
@@ -49,7 +73,8 @@
     z-index: 1;
 }
 
-/* CONTENT */
+/* Content */
+
 .opening h1,
 .opening h3,
 .opening p,
@@ -58,34 +83,43 @@
     z-index: 2;
 }
 
-/* MAIN TITLE */
+/* Main Title */
+
 .opening h1 {
-    font-size: 40pt;
+    font-size: clamp(1.8rem, 5vw, 3.3rem);
     font-family: "Spicy Rice", serif;
-    font-weight: bold;
-    font-style: normal;
+    font-weight: normal;
     color: #FFFFFF;
+
     margin-bottom: 20px;
-    letter-spacing: 3px;
+    letter-spacing: clamp(1px, 0.3vw, 3px);
+
     text-align: center;
+    line-height: 1.2;
+
     text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
 }
 
-/* GUEST NAME */
+/* Guest Name */
+
 .opening h3 {
-    font-size: 20pt;
+    font-size: clamp(1.1rem, 3vw, 1.7rem);
     font-family: "Lilita One", sans-serif;
     margin: 10px 0;
+    overflow-wrap: anywhere;
 }
 
-/* PARAGRAPH */
+/* Paragraph */
+
 .opening p {
-    font-size: 15pt;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
     max-width: 550px;
+    width: 100%;
     margin: 10px 0;
 }
 
-/* OPEN INVITATION BUTTON */
+/* Button */
+
 #open-invitation {
     margin-top: 25px;
     transition: all 0.3s ease;
@@ -93,49 +127,48 @@
 
 #open-invitation:hover {
     background-color: #f08400;
-    outline-color: none;
     transform: scale(1.05);
     cursor: pointer;
 }
 
-/* ============================= */
-/* RESPONSIVE - MOBILE */
-/* ============================= */
+/* ========================================
+   MAIN SECTION - GENERAL
+======================================== */
 
-@media (max-width: 768px) {
+.main-bg-theme,
+.main-bg-bible-verse,
+.main-bg-event-detail,
+.main-bg-gallery,
+.main-bg-closing {
+    position: relative;
 
-    .opening {
-        padding: 20px;
-    }
+    min-height: 100vh;
+    min-height: 100svh;
 
-    .opening h1 {
-        font-size: 24pt;
-    }
+    width: 100%;
+    overflow: hidden;
 
-    .opening h3 {
-        font-size: 14pt;
-    }
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    .opening p {
-        font-size: 11pt;
-        max-width: 100%;
-    }
+    text-align: center;
+    padding: clamp(30px, 5vw, 70px);
 
-    #open-invitation {
-        font-size: 10pt;
-    }
+    color: white;
 }
 
+/* ========================================
+   THEME SECTION
+======================================== */
 
-/* ============================= */
-/* MAIN*/
-/* ============================= */
+.main-bg-theme {
+    isolation: isolate;
+}
 
-/* VIDEO BACKGROUND */
 #video-bg-satu {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
 
     width: 100%;
     height: 100%;
@@ -143,28 +176,11 @@
     object-fit: cover;
     object-position: center;
 
-    transform: scale(1.1);
+    transform: scale(1.05);
     opacity: 0.7;
-    z-index: 0;
+    z-index: -2;
 }
 
-.main-bg-theme {
-    position: relative;
-    min-height: 100vh;
-    width: 100%;
-    overflow: hidden;
-    isolation: isolate;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-    padding: 30px;
-    color: white;
-}
-
-/* DARK OVERLAY */
 .main-bg-theme::before {
     content: "";
     position: absolute;
@@ -174,39 +190,33 @@
     z-index: -1;
 }
 
-/* MAIN CONTENT */
 .main-content {
     position: relative;
     z-index: 1;
+
     width: 100%;
     max-width: 1000px;
 }
 
-/* TITLE */
 .main-content h1 {
     font-family: "Lilita One", sans-serif;
-    font-size: 70pt;
+    font-size: clamp(2.5rem, 7vw, 5rem);
     margin-bottom: 20px;
+    line-height: 1.2;
 }
 
 .main-content p {
     font-family: "Basic", sans-serif;
-    font-size: 20pt;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
     margin-bottom: 20px;
+    line-height: 1.6;
 }
 
+/* ========================================
+   BIBLE VERSE
+======================================== */
 
-
-/* ============================= */
-/* bible verse*/
-/* ============================= */
-
-.main-bg-bible-verse{
-    position: relative;
-    min-height: 100vh;
-    width: 100%;
-    overflow: hidden;
-    
+.main-bg-bible-verse {
     background-image:
         linear-gradient(
             rgba(0, 0, 0, 0.45),
@@ -219,34 +229,27 @@
     background-repeat: no-repeat;
 }
 
+.main-content-bible {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
 .main-content-bible p {
     font-family: "Basic", sans-serif;
-    font-size: 20pt;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    line-height: 1.8;
     margin-bottom: 20px;
 }
 
-
-/* ============================= */
-/* EVENT DETAILS */
-/* ============================= */
+/* ========================================
+   EVENT DETAILS
+======================================== */
 
 .main-bg-event-detail {
-    position: relative;
-    min-height: 100vh;
-    width: 100%;
-    overflow: hidden;
     isolation: isolate;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-    padding: 30px;
-    color: white;
 }
 
-/* VIDEO BACKGROUND */
 #video-bg-dua {
     position: absolute;
     inset: 0;
@@ -261,7 +264,6 @@
     z-index: -2;
 }
 
-/* DARK OVERLAY */
 .main-bg-event-detail::before {
     content: "";
     position: absolute;
@@ -271,37 +273,45 @@
     z-index: -1;
 }
 
-/* EVENT CONTENT */
 .main-content-event {
     position: relative;
     z-index: 1;
+
     max-width: 750px;
     width: 100%;
 }
 
 .main-content-event p {
     font-family: "Basic", sans-serif;
-    font-size: 20pt;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    line-height: 1.6;
     margin-bottom: 20px;
 }
 
-/* ============================= */
-/* GALLERY */
-/* ============================= */
-.main-bg-gallery {
-    position: relative;
-    min-height: 100vh;
+/* Google Maps */
+
+.event-map {
     width: 100%;
+    max-width: 650px;
+    margin: 25px auto 0;
+
     overflow: hidden;
+    border-radius: 20px;
+}
+
+.event-map iframe {
+    display: block;
+    width: 100%;
+    height: clamp(200px, 35vw, 300px);
+    border: 0;
+}
+
+/* ========================================
+   GALLERY
+======================================== */
+
+.main-bg-gallery {
     isolation: isolate;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-    padding: 30px;
-    color: white;
 }
 
 #video-bg-tiga {
@@ -318,7 +328,6 @@
     z-index: -2;
 }
 
-/* DARK OVERLAY */
 .main-bg-gallery::before {
     content: "";
     position: absolute;
@@ -331,17 +340,21 @@
 .main-content-gallery {
     position: relative;
     z-index: 1;
+
     width: 100%;
     max-width: 850px;
     margin: auto;
+
     color: white;
 }
 
 .main-content-gallery h2 {
     font-family: "Basic", sans-serif;
-    font-size: 35pt;
+    font-size: clamp(2rem, 4vw, 2.8rem);
     margin-bottom: 35px;
 }
+
+/* Carousel */
 
 #carouselStackedIndicators {
     width: 100%;
@@ -355,20 +368,26 @@
 }
 
 #carouselStackedIndicators .carousel-item img {
+    display: block;
+
     width: 100%;
-    height: 400px;
+    height: clamp(220px, 45vw, 400px);
+
     object-fit: cover;
     object-position: center;
 }
 
 /* Navigation */
+
 #carouselStackedIndicators .btn-icon {
     width: 40px;
     height: 40px;
-    border: 1px solid rgba(255,255,255,.7);
+
+    border: 1px solid rgba(255,255,255,0.7);
     border-radius: 50%;
+
     background: transparent;
-    transition: all .3s ease;
+    transition: all 0.3s ease;
 }
 
 #carouselStackedIndicators .btn-icon:hover {
@@ -377,8 +396,10 @@
 }
 
 /* Indicators */
+
 #carouselStackedIndicators .carousel-indicators {
     position: static;
+
     margin: 0;
     display: flex;
     gap: 5px;
@@ -387,29 +408,18 @@
 #carouselStackedIndicators .carousel-indicators button {
     width: 9px;
     height: 9px;
+
     border-radius: 50%;
     border: none;
     margin: 0;
 }
 
+/* ========================================
+   CLOSING
+======================================== */
 
-/* ============================= */
-/* CLOSING */
-/* ============================= */
 .main-bg-closing {
-    position: relative;
-    min-height: 100vh;
-    width: 100%;
-    overflow: hidden;
     isolation: isolate;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-    padding: 30px;
-    color: white;
 }
 
 #video-bg-closing {
@@ -426,8 +436,7 @@
     z-index: -2;
 }
 
-/* DARK OVERLAY */
-.main-bg-gallery::before {
+.main-bg-closing::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -436,27 +445,43 @@
     z-index: -1;
 }
 
+.main-content-closing {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+}
 
 .main-content-closing h2 {
     font-family: "Lilita One", sans-serif;
-    font-size: 50pt;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+
+    line-height: 1.3;
     margin-bottom: 20px;
 }
+
 .main-content-closing p {
     font-family: "Basic", sans-serif;
-    font-size: 20pt;
+    font-size: clamp(0.95rem, 2.3vw, 1.3rem);
+
+    line-height: 1.8;
     margin-bottom: 20px;
 }
 
 .main-content-closing span {
+    display: inline-block;
+
     font-family: "Basic", sans-serif;
-    font-size: 15pt;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+
     margin-bottom: 20px;
 }
 
-/* ============================= */
-/* MUSIC BUTTON */
-/* ============================= */
+/* ========================================
+   MUSIC BUTTON
+======================================== */
 
 .music-button {
     position: fixed;
@@ -486,4 +511,261 @@
 .music-button:hover {
     background: #f08400;
     transform: scale(1.1);
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 991px) {
+
+    .main-bg-theme,
+    .main-bg-bible-verse,
+    .main-bg-event-detail,
+    .main-bg-gallery,
+    .main-bg-closing {
+        padding: 40px 30px;
+    }
+
+    .main-content {
+        max-width: 750px;
+    }
+
+    .main-content-event {
+        max-width: 650px;
+    }
+
+    .main-content-gallery {
+        max-width: 750px;
+    }
+
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .opening {
+        padding: 25px 20px;
+    }
+
+    .opening h1 {
+        font-size: clamp(1.7rem, 7vw, 2.2rem);
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+    }
+
+    .opening h3 {
+        font-size: 1.2rem;
+    }
+
+    .opening p {
+        font-size: 0.95rem;
+        max-width: 450px;
+    }
+
+    .main-bg-theme,
+    .main-bg-bible-verse,
+    .main-bg-event-detail,
+    .main-bg-gallery,
+    .main-bg-closing {
+        min-height: 100svh;
+        height: auto;
+
+        padding: 60px 22px;
+    }
+
+    .main-content h1 {
+        font-size: clamp(2.3rem, 10vw, 3.5rem);
+    }
+
+    .main-content p {
+        font-size: 1.05rem;
+    }
+
+    .main-content-bible p {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .main-content-event p {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .event-map {
+        border-radius: 15px;
+        margin-top: 20px;
+    }
+
+    .event-map iframe {
+        height: 240px;
+    }
+
+    .main-content-gallery h2 {
+        font-size: 2rem;
+        margin-bottom: 25px;
+    }
+
+    #carouselStackedIndicators {
+        max-width: 100%;
+    }
+
+    #carouselStackedIndicators .carousel-inner {
+        border-radius: 18px;
+    }
+
+    #carouselStackedIndicators .carousel-item img {
+        height: clamp(220px, 60vw, 320px);
+    }
+
+    .main-content-closing h2 {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+    }
+
+    .main-content-closing p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .music-button {
+        width: 45px;
+        height: 45px;
+
+        bottom: 18px;
+        right: 18px;
+
+        font-size: 18px;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+
+    .opening {
+        padding: 20px 16px;
+    }
+
+    .opening h1 {
+        font-size: 1.65rem;
+        line-height: 1.3;
+    }
+
+    .opening h3 {
+        font-size: 1.1rem;
+    }
+
+    .opening p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    #open-invitation {
+        font-size: 0.85rem;
+        padding: 10px 18px;
+    }
+
+    .main-bg-theme,
+    .main-bg-bible-verse,
+    .main-bg-event-detail,
+    .main-bg-gallery,
+    .main-bg-closing {
+        padding: 55px 18px;
+    }
+
+    .main-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .main-content p {
+        font-size: 0.95rem;
+    }
+
+    .main-content-bible p {
+        font-size: 0.9rem;
+    }
+
+    .main-content-event p {
+        font-size: 0.9rem;
+    }
+
+    .event-map iframe {
+        height: 210px;
+    }
+
+    .main-content-gallery h2 {
+        font-size: 1.8rem;
+    }
+
+    #carouselStackedIndicators .carousel-item img {
+        height: 220px;
+    }
+
+    #carouselStackedIndicators .btn-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    #carouselStackedIndicators .carousel-indicators {
+        gap: 3px;
+    }
+
+    #carouselStackedIndicators .carousel-indicators button {
+        width: 7px;
+        height: 7px;
+    }
+
+    .main-content-closing h2 {
+        font-size: 1.8rem;
+    }
+
+    .main-content-closing p {
+        font-size: 0.88rem;
+    }
+
+    .main-content-closing span {
+        font-size: 0.9rem;
+    }
+
+}
+
+/* ========================================
+   LANDSCAPE MOBILE
+======================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .opening,
+    .main-bg-theme,
+    .main-bg-bible-verse,
+    .main-bg-event-detail,
+    .main-bg-gallery,
+    .main-bg-closing {
+        min-height: 100vh;
+        height: auto;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .opening h1 {
+        font-size: 1.8rem;
+    }
+
+    .main-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .main-content-gallery h2 {
+        margin-bottom: 15px;
+    }
+
+    #carouselStackedIndicators .carousel-item img {
+        height: 200px;
+    }
+
 }
