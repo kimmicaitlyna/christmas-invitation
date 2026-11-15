@@ -769,3 +769,60 @@ video {
     }
 
 }
+
+
+
+/* ========================================
+   FULL PAGE SCROLL
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+    scroll-padding: 0;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Setiap section */
+
+#opening,
+.main-bg-theme,
+.main-bg-bible-verse,
+.main-bg-event-detail,
+.main-bg-gallery,
+.main-bg-closing {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* Section utama */
+
+.main-bg-theme,
+.main-bg-bible-verse,
+.main-bg-event-detail,
+.main-bg-gallery,
+.main-bg-closing {
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+/* Mobile: scroll tetap nyaman */
+
+@media (max-width: 768px) {
+
+    html {
+        scroll-snap-type: y proximity;
+    }
+
+    #opening,
+    .main-bg-theme,
+    .main-bg-bible-verse,
+    .main-bg-event-detail,
+    .main-bg-gallery,
+    .main-bg-closing {
+        scroll-snap-stop: normal;
+    }
+}
