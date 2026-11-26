@@ -1,7 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap');
 
-/* ========================================
-   GLOBAL
-======================================== */
+:root {
+    --ivory: #F7F2E8;
+    --champagne: #D6BB85;
+    --gold: #BFA16A;
+    --green: #19372D;
+    --deep-green: #10271F;
+    --white: #FFFFFF;
+    --soft-white: rgba(255,255,255,0.88);
+}
 
 * {
     margin: 0;
@@ -11,141 +18,45 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+    scroll-padding: 0;
 }
 
 body {
     width: 100%;
     overflow-x: hidden;
-    color: white;
+    background: var(--deep-green);
+    color: var(--ivory);
+    font-family: 'DM Sans', sans-serif;
+}
+
+body, button, p {
+    font-family: 'DM Sans', sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
 }
 
 video {
     display: block;
 }
 
-/* ========================================
-   LANDING PAGE / OPENING
-======================================== */
+/* =========================================
+   GLOBAL SECTION
+========================================= */
 
-.opening {
-    position: relative;
-    min-height: 100vh;
-    min-height: 100svh;
-    width: 100%;
-    overflow: hidden;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-    padding: clamp(20px, 5vw, 50px);
-    color: white;
-    line-height: 1.5;
-}
-
-/* Video Background */
-
-#video-bg {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-
-    transform: scale(1.05);
-    opacity: 0.7;
-    z-index: 0;
-}
-
-/* Dark Overlay */
-
-.opening::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background: rgba(0, 0, 0, 0.529);
-    z-index: 1;
-}
-
-/* Content */
-
-.opening h1,
-.opening h3,
-.opening p,
-.opening button {
-    position: relative;
-    z-index: 2;
-}
-
-/* Main Title */
-
-.opening h1 {
-    font-size: clamp(1.8rem, 5vw, 3.3rem);
-    font-family: "Spicy Rice", serif;
-    font-weight: normal;
-    color: #FFFFFF;
-
-    margin-bottom: 20px;
-    letter-spacing: clamp(1px, 0.3vw, 3px);
-
-    text-align: center;
-    line-height: 1.2;
-
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
-}
-
-/* Guest Name */
-
-.opening h3 {
-    font-size: clamp(1.1rem, 3vw, 1.7rem);
-    font-family: "Lilita One", sans-serif;
-    margin: 10px 0;
-    overflow-wrap: anywhere;
-}
-
-/* Paragraph */
-
-.opening p {
-    font-size: clamp(0.9rem, 2vw, 1.2rem);
-    max-width: 550px;
-    width: 100%;
-    margin: 10px 0;
-}
-
-/* Button */
-
-#open-invitation {
-    margin-top: 25px;
-    transition: all 0.3s ease;
-}
-
-#open-invitation:hover {
-    background-color: #f08400;
-    transform: scale(1.05);
-    cursor: pointer;
-}
-
-/* ========================================
-   MAIN SECTION - GENERAL
-======================================== */
-
+#opening,
 .main-bg-theme,
 .main-bg-bible-verse,
 .main-bg-event-detail,
 .main-bg-gallery,
 .main-bg-closing {
     position: relative;
-
+    width: 100%;
     min-height: 100vh;
     min-height: 100svh;
-
-    width: 100%;
     overflow: hidden;
 
     display: flex;
@@ -153,74 +64,211 @@ video {
     align-items: center;
 
     text-align: center;
-    padding: clamp(30px, 5vw, 70px);
+    padding: clamp(30px, 6vw, 90px);
 
-    color: white;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
 }
 
-/* ========================================
-   THEME SECTION
-======================================== */
-
-.main-bg-theme {
+.main-bg-theme,
+.main-bg-bible-verse,
+.main-bg-event-detail,
+.main-bg-gallery,
+.main-bg-closing {
     isolation: isolate;
 }
 
-#video-bg-satu {
-    position: absolute;
-    inset: 0;
+/* =========================================
+   OPENING / LANDING PAGE
+========================================= */
 
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-
-    transform: scale(1.05);
-    opacity: 0.7;
-    z-index: -2;
+.opening {
+    flex-direction: column;
+    color: var(--ivory);
+    padding: 30px 20px;
 }
 
-.main-bg-theme::before {
+#video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+    transform: scale(1.03);
+}
+
+.opening::before {
     content: "";
     position: absolute;
     inset: 0;
-
-    background: rgba(0, 0, 0, 0.4);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(12, 28, 22, 0.72),
+            rgba(12, 28, 22, 0.38),
+            rgba(12, 28, 22, 0.78)
+        );
     z-index: -1;
+}
+
+.opening::after {
+    content: "";
+    position: absolute;
+    inset: 25px;
+    border: 1px solid rgba(214, 187, 133, 0.55);
+    pointer-events: none;
+}
+
+.opening h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 500;
+    letter-spacing: 5px;
+    line-height: 1.15;
+    color: var(--ivory);
+    text-shadow: 0 3px 15px rgba(0,0,0,0.25);
+    max-width: 1000px;
+    margin-bottom: 30px;
+}
+
+.opening p {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    line-height: 1.9;
+    letter-spacing: 1px;
+    color: var(--soft-white);
+    max-width: 520px;
+    margin: 8px 0;
+}
+
+.opening h3 {
+    position: relative;
+    z-index: 2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--champagne);
+    font-weight: 600;
+    margin: 15px 0 20px;
+    overflow-wrap: anywhere;
+}
+
+/* Opening button */
+
+#open-invitation {
+    position: relative;
+    z-index: 2;
+    margin-top: 30px;
+
+    padding: 14px 35px;
+
+    background: transparent;
+    color: var(--ivory);
+
+    border: 1px solid var(--champagne);
+    border-radius: 0;
+
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+
+    transition: all 0.4s ease;
+}
+
+#open-invitation:hover {
+    background: var(--champagne);
+    color: var(--deep-green);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+
+/* =========================================
+   VIDEO BACKGROUNDS
+========================================= */
+
+#video-bg-satu,
+#video-bg-dua,
+#video-bg-tiga,
+#video-bg-closing {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+}
+
+/* General overlays */
+
+.main-bg-theme::before,
+.main-bg-event-detail::before,
+.main-bg-gallery::before,
+.main-bg-closing::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(10, 24, 19, 0.42),
+            rgba(10, 24, 19, 0.62),
+            rgba(10, 24, 19, 0.48)
+        );
+}
+
+/* =========================================
+   THEME / HERO
+========================================= */
+
+.main-bg-theme {
+    justify-content: center;
+    align-items: center;
 }
 
 .main-content {
     position: relative;
     z-index: 1;
-
     width: 100%;
-    max-width: 1000px;
+    max-width: 1100px;
+    margin: auto;
 }
 
 .main-content h1 {
-    font-family: "Lilita One", sans-serif;
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    margin-bottom: 20px;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 400;
+    color: var(--champagne);
     line-height: 1.2;
+    margin-bottom: 25px;
+    text-shadow: 0 5px 25px rgba(0,0,0,0.3);
 }
 
 .main-content p {
-    font-family: "Basic", sans-serif;
-    font-size: clamp(1rem, 2.5vw, 1.5rem);
-    margin-bottom: 20px;
-    line-height: 1.6;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 500;
+    letter-spacing: 2px;
+    line-height: 1.7;
+    color: var(--ivory);
+    margin: 0 auto;
+    max-width: 750px;
 }
 
-/* ========================================
+/* =========================================
    BIBLE VERSE
-======================================== */
+========================================= */
 
 .main-bg-bible-verse {
     background-image:
         linear-gradient(
-            rgba(0, 0, 0, 0.45),
-            rgba(0, 0, 0, 0.55)
+            rgba(12, 29, 22, 0.65),
+            rgba(12, 29, 22, 0.65)
         ),
         url("../images/bg2.jpg");
 
@@ -231,588 +279,302 @@ video {
 
 .main-content-bible {
     width: 100%;
-    max-width: 850px;
+    max-width: 900px;
     margin: auto;
 }
 
-.main-content-bible p {
-    font-family: "Basic", sans-serif;
-    font-size: clamp(1rem, 2.5vw, 1.5rem);
+.main-content-bible p:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
     line-height: 1.8;
-    margin-bottom: 20px;
+    font-weight: 400;
+    color: var(--ivory);
+    margin-bottom: 30px;
 }
 
-/* ========================================
+.main-content-bible p:last-child {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--champagne);
+}
+
+/* =========================================
    EVENT DETAILS
-======================================== */
+========================================= */
 
 .main-bg-event-detail {
-    isolation: isolate;
-}
-
-#video-bg-dua {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-
-    opacity: 0.7;
-    z-index: -2;
-}
-
-.main-bg-event-detail::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background: rgba(0, 0, 0, 0.5);
-    z-index: -1;
+    justify-content: center;
+    align-items: center;
 }
 
 .main-content-event {
     position: relative;
     z-index: 1;
-
-    max-width: 750px;
     width: 100%;
+    max-width: 850px;
+    margin: auto;
 }
 
-.main-content-event p {
-    font-family: "Basic", sans-serif;
-    font-size: clamp(1rem, 2.5vw, 1.5rem);
-    line-height: 1.6;
-    margin-bottom: 20px;
+.main-content-event > p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    color: var(--ivory);
+    margin-bottom: 12px;
 }
 
-/* Google Maps */
+/* Highlight event details */
+
+.main-content-event > p:first-child {
+    margin-top: 10px;
+}
+
+/* Map */
 
 .event-map {
     width: 100%;
-    max-width: 650px;
-    margin: 25px auto 0;
+    max-width: 750px;
+    margin: 35px auto 0;
 
     overflow: hidden;
-    border-radius: 20px;
+    border: 1px solid rgba(214, 187, 133, 0.65);
+    border-radius: 4px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
 }
 
 .event-map iframe {
     display: block;
     width: 100%;
-    height: clamp(200px, 35vw, 300px);
+    height: clamp(220px, 35vw, 350px);
     border: 0;
 }
 
-/* ========================================
+/* =========================================
    GALLERY
-======================================== */
+========================================= */
 
 .main-bg-gallery {
-    isolation: isolate;
-}
-
-#video-bg-tiga {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-
-    opacity: 0.7;
-    z-index: -2;
-}
-
-.main-bg-gallery::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background: rgba(0, 0, 0, 0.5);
-    z-index: -1;
+    justify-content: center;
+    align-items: center;
 }
 
 .main-content-gallery {
     position: relative;
     z-index: 1;
-
     width: 100%;
-    max-width: 850px;
+    max-width: 900px;
     margin: auto;
-
-    color: white;
+    color: var(--ivory);
 }
 
 .main-content-gallery h2 {
-    font-family: "Basic", sans-serif;
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    margin-bottom: 35px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    color: var(--champagne);
+    letter-spacing: 2px;
+    margin-bottom: 30px;
 }
 
 /* Carousel */
 
 #carouselStackedIndicators {
     width: 100%;
-    max-width: 650px;
+    max-width: 750px;
     margin: 0 auto;
 }
 
 #carouselStackedIndicators .carousel-inner {
-    border-radius: 25px;
     overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid rgba(214, 187, 133, 0.5);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
 }
 
 #carouselStackedIndicators .carousel-item img {
     display: block;
-
     width: 100%;
-    height: clamp(220px, 45vw, 400px);
-
+    height: clamp(250px, 50vw, 500px);
     object-fit: cover;
     object-position: center;
 }
 
-/* Navigation */
+/* Carousel controls */
 
 #carouselStackedIndicators .btn-icon {
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
 
-    border: 1px solid rgba(255,255,255,0.7);
+    border: 1px solid rgba(214, 187, 133, 0.7);
     border-radius: 50%;
 
-    background: transparent;
+    background: rgba(15, 30, 23, 0.25);
+    color: var(--ivory);
+
     transition: all 0.3s ease;
 }
 
 #carouselStackedIndicators .btn-icon:hover {
-    background: #f08400;
-    transform: scale(1.1);
+    background: var(--champagne);
+    border-color: var(--champagne);
+    transform: translateY(-2px);
+}
+
+#carouselStackedIndicators .carousel-icon-prev,
+#carouselStackedIndicators .carousel-icon-next {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-top: 1px solid var(--ivory);
+    border-right: 1px solid var(--ivory);
+}
+
+#carouselStackedIndicators .carousel-icon-prev {
+    transform: rotate(-135deg);
+}
+
+#carouselStackedIndicators .carousel-icon-next {
+    transform: rotate(45deg);
 }
 
 /* Indicators */
 
 #carouselStackedIndicators .carousel-indicators {
     position: static;
-
     margin: 0;
     display: flex;
-    gap: 5px;
+    gap: 7px;
+    justify-content: center;
 }
 
 #carouselStackedIndicators .carousel-indicators button {
-    width: 9px;
-    height: 9px;
-
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     border: none;
     margin: 0;
+    background-color: var(--champagne);
+    opacity: 0.4;
 }
 
-/* ========================================
+#carouselStackedIndicators .carousel-indicators button.active {
+    opacity: 1;
+}
+
+/* =========================================
    CLOSING
-======================================== */
+========================================= */
 
 .main-bg-closing {
-    isolation: isolate;
-}
-
-#video-bg-closing {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-
-    opacity: 0.7;
-    z-index: -2;
-}
-
-.main-bg-closing::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background: rgba(0, 0, 0, 0.5);
-    z-index: -1;
+    justify-content: center;
+    align-items: center;
 }
 
 .main-content-closing {
     position: relative;
     z-index: 1;
-
     width: 100%;
     max-width: 900px;
     margin: auto;
 }
 
 .main-content-closing h2 {
-    font-family: "Lilita One", sans-serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 400;
+    color: var(--champagne);
     line-height: 1.3;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
 }
 
 .main-content-closing p {
-    font-family: "Basic", sans-serif;
-    font-size: clamp(0.95rem, 2.3vw, 1.3rem);
-
-    line-height: 1.8;
-    margin-bottom: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    line-height: 1.9;
+    font-weight: 400;
+    color: var(--ivory);
+    margin-bottom: 30px;
 }
 
 .main-content-closing span {
     display: inline-block;
-
-    font-family: "Basic", sans-serif;
-    font-size: clamp(0.9rem, 2vw, 1.1rem);
-
-    margin-bottom: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--champagne);
 }
 
-/* ========================================
+/* =========================================
    MUSIC BUTTON
-======================================== */
+========================================= */
 
 .music-button {
     position: fixed;
     bottom: 25px;
     right: 25px;
 
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    border: 1px solid rgba(255,255,255,0.7);
+    border: 1px solid var(--champagne);
     border-radius: 50%;
 
-    background: rgba(20, 35, 25, 0.8);
-    color: white;
+    background: rgba(16, 39, 31, 0.85);
+    color: var(--ivory);
 
-    font-size: 20px;
+    font-size: 18px;
     cursor: pointer;
 
     z-index: 9999;
+    backdrop-filter: blur(8px);
+
     transition: all 0.3s ease;
 }
 
 .music-button:hover {
-    background: #f08400;
-    transform: scale(1.1);
+    background: var(--champagne);
+    color: var(--deep-green);
+    transform: scale(1.08);
 }
 
-/* ========================================
+/* =========================================
    TABLET
-======================================== */
+========================================= */
 
 @media (max-width: 991px) {
-
+    #opening,
     .main-bg-theme,
     .main-bg-bible-verse,
     .main-bg-event-detail,
     .main-bg-gallery,
     .main-bg-closing {
-        padding: 40px 30px;
+        padding: 50px 35px;
     }
 
     .main-content {
-        max-width: 750px;
+        max-width: 850px;
     }
 
     .main-content-event {
-        max-width: 650px;
-    }
-
-    .main-content-gallery {
         max-width: 750px;
     }
-
 }
 
-/* ========================================
+/* =========================================
    MOBILE
-======================================== */
+========================================= */
 
 @media (max-width: 768px) {
-
-    .opening {
-        padding: 25px 20px;
-    }
-
-    .opening h1 {
-        font-size: clamp(1.7rem, 7vw, 2.2rem);
-        letter-spacing: 1px;
-        margin-bottom: 15px;
-    }
-
-    .opening h3 {
-        font-size: 1.2rem;
-    }
-
-    .opening p {
-        font-size: 0.95rem;
-        max-width: 450px;
-    }
-
-    .main-bg-theme,
-    .main-bg-bible-verse,
-    .main-bg-event-detail,
-    .main-bg-gallery,
-    .main-bg-closing {
-        min-height: 100svh;
-        height: auto;
-
-        padding: 60px 22px;
-    }
-
-    .main-content h1 {
-        font-size: clamp(2.3rem, 10vw, 3.5rem);
-    }
-
-    .main-content p {
-        font-size: 1.05rem;
-    }
-
-    .main-content-bible p {
-        font-size: 1rem;
-        line-height: 1.8;
-    }
-
-    .main-content-event p {
-        font-size: 1rem;
-        line-height: 1.7;
-    }
-
-    .event-map {
-        border-radius: 15px;
-        margin-top: 20px;
-    }
-
-    .event-map iframe {
-        height: 240px;
-    }
-
-    .main-content-gallery h2 {
-        font-size: 2rem;
-        margin-bottom: 25px;
-    }
-
-    #carouselStackedIndicators {
-        max-width: 100%;
-    }
-
-    #carouselStackedIndicators .carousel-inner {
-        border-radius: 18px;
-    }
-
-    #carouselStackedIndicators .carousel-item img {
-        height: clamp(220px, 60vw, 320px);
-    }
-
-    .main-content-closing h2 {
-        font-size: clamp(1.8rem, 8vw, 2.5rem);
-    }
-
-    .main-content-closing p {
-        font-size: 0.95rem;
-        line-height: 1.7;
-    }
-
-    .music-button {
-        width: 45px;
-        height: 45px;
-
-        bottom: 18px;
-        right: 18px;
-
-        font-size: 18px;
-    }
-}
-
-/* ========================================
-   SMALL MOBILE
-======================================== */
-
-@media (max-width: 480px) {
-
-    .opening {
-        padding: 20px 16px;
-    }
-
-    .opening h1 {
-        font-size: 1.65rem;
-        line-height: 1.3;
-    }
-
-    .opening h3 {
-        font-size: 1.1rem;
-    }
-
-    .opening p {
-        font-size: 0.85rem;
-        line-height: 1.6;
-    }
-
-    #open-invitation {
-        font-size: 0.85rem;
-        padding: 10px 18px;
-    }
-
-    .main-bg-theme,
-    .main-bg-bible-verse,
-    .main-bg-event-detail,
-    .main-bg-gallery,
-    .main-bg-closing {
-        padding: 55px 18px;
-    }
-
-    .main-content h1 {
-        font-size: 2.2rem;
-    }
-
-    .main-content p {
-        font-size: 0.95rem;
-    }
-
-    .main-content-bible p {
-        font-size: 0.9rem;
-    }
-
-    .main-content-event p {
-        font-size: 0.9rem;
-    }
-
-    .event-map iframe {
-        height: 210px;
-    }
-
-    .main-content-gallery h2 {
-        font-size: 1.8rem;
-    }
-
-    #carouselStackedIndicators .carousel-item img {
-        height: 220px;
-    }
-
-    #carouselStackedIndicators .btn-icon {
-        width: 35px;
-        height: 35px;
-    }
-
-    #carouselStackedIndicators .carousel-indicators {
-        gap: 3px;
-    }
-
-    #carouselStackedIndicators .carousel-indicators button {
-        width: 7px;
-        height: 7px;
-    }
-
-    .main-content-closing h2 {
-        font-size: 1.8rem;
-    }
-
-    .main-content-closing p {
-        font-size: 0.88rem;
-    }
-
-    .main-content-closing span {
-        font-size: 0.9rem;
-    }
-
-}
-
-/* ========================================
-   LANDSCAPE MOBILE
-======================================== */
-
-@media (max-height: 500px) and (orientation: landscape) {
-
-    .opening,
-    .main-bg-theme,
-    .main-bg-bible-verse,
-    .main-bg-event-detail,
-    .main-bg-gallery,
-    .main-bg-closing {
-        min-height: 100vh;
-        height: auto;
-        padding-top: 40px;
-        padding-bottom: 40px;
-    }
-
-    .opening h1 {
-        font-size: 1.8rem;
-    }
-
-    .main-content h1 {
-        font-size: 2.5rem;
-    }
-
-    .main-content-gallery h2 {
-        margin-bottom: 15px;
-    }
-
-    #carouselStackedIndicators .carousel-item img {
-        height: 200px;
-    }
-
-}
-
-
-
-/* ========================================
-   FULL PAGE SCROLL
-======================================== */
-
-html {
-    scroll-behavior: smooth;
-    scroll-snap-type: y mandatory;
-    scroll-padding: 0;
-}
-
-body {
-    overflow-x: hidden;
-}
-
-/* Setiap section */
-
-#opening,
-.main-bg-theme,
-.main-bg-bible-verse,
-.main-bg-event-detail,
-.main-bg-gallery,
-.main-bg-closing {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-}
-
-/* Section utama */
-
-.main-bg-theme,
-.main-bg-bible-verse,
-.main-bg-event-detail,
-.main-bg-gallery,
-.main-bg-closing {
-    min-height: 100vh;
-    min-height: 100svh;
-}
-
-/* Mobile: scroll tetap nyaman */
-
-@media (max-width: 768px) {
-
     html {
         scroll-snap-type: y proximity;
     }
@@ -823,6 +585,223 @@ body {
     .main-bg-event-detail,
     .main-bg-gallery,
     .main-bg-closing {
-        scroll-snap-stop: normal;
+        min-height: 100svh;
+        height: auto;
+        padding: 55px 22px;
     }
+
+    .opening::after {
+        inset: 15px;
+    }
+
+    .opening h1 {
+        font-size: clamp(2rem, 9vw, 3rem);
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    .opening h3 {
+        font-size: 1.8rem;
+    }
+
+    .opening p {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+    #open-invitation {
+        padding: 13px 25px;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+    }
+
+    .main-content h1 {
+        font-size: clamp(3.5rem, 15vw, 5.5rem);
+    }
+
+    .main-content p {
+        font-size: 1.15rem;
+        letter-spacing: 1px;
+    }
+
+    .main-content-bible p:first-child {
+        font-size: 1.45rem;
+        line-height: 1.8;
+    }
+
+    .main-content-event > p {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+    .event-map {
+        margin-top: 25px;
+    }
+
+    .event-map iframe {
+        height: 250px;
+    }
+
+    .main-content-gallery h2 {
+        font-size: 2.5rem;
+        margin-bottom: 25px;
+    }
+
+    #carouselStackedIndicators {
+        max-width: 100%;
+    }
+
+    #carouselStackedIndicators .carousel-item img {
+        height: clamp(250px, 65vw, 400px);
+    }
+
+    .main-content-closing h2 {
+        font-size: clamp(3rem, 12vw, 4.5rem);
+    }
+
+    .main-content-closing p {
+        font-size: 1.15rem;
+        line-height: 1.8;
+    }
+
+    .main-content-closing span {
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+    }
+
+    .music-button {
+        width: 44px;
+        height: 44px;
+        bottom: 18px;
+        right: 18px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+    #opening,
+    .main-bg-theme,
+    .main-bg-bible-verse,
+    .main-bg-event-detail,
+    .main-bg-gallery,
+    .main-bg-closing {
+        padding: 45px 20px;
+    }
+
+    .opening h1 {
+        font-size: 1.9rem;
+        line-height: 1.4;
+    }
+
+    .opening h3 {
+        font-size: 1.55rem;
+    }
+
+    .opening p {
+        font-size: 0.85rem;
+    }
+
+    .main-content h1 {
+        font-size: 3.5rem;
+    }
+
+    .main-content p {
+        font-size: 1rem;
+    }
+
+    .main-content-bible p:first-child {
+        font-size: 1.25rem;
+    }
+
+    .main-content-bible p:last-child {
+        font-size: 0.75rem;
+        letter-spacing: 3px;
+    }
+
+    .main-content-event > p {
+        font-size: 0.88rem;
+    }
+
+    .event-map iframe {
+        height: 220px;
+    }
+
+    #carouselStackedIndicators .carousel-item img {
+        height: 240px;
+    }
+
+    #carouselStackedIndicators .btn-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .main-content-closing h2 {
+        font-size: 3rem;
+    }
+
+    .main-content-closing p {
+        font-size: 1rem;
+    }
+}
+
+/* =========================================
+   LANDSCAPE MOBILE
+========================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    #opening,
+    .main-bg-theme,
+    .main-bg-bible-verse,
+    .main-bg-event-detail,
+    .main-bg-gallery,
+    .main-bg-closing {
+        min-height: 100vh;
+        height: auto;
+        padding: 45px 30px;
+    }
+
+    .opening h1 {
+        font-size: 2rem;
+    }
+
+    .main-content h1 {
+        font-size: 3.5rem;
+    }
+
+    #carouselStackedIndicators .carousel-item img {
+        height: 220px;
+    }
+}
+
+/* =========================================
+   REDUCE MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.opening-divider {
+    width: 80px;
+    height: 1px;
+    background: var(--champagne);
+    margin: 0 auto 25px;
+}
+
+.opening-label {
+    color: var(--champagne) !important;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.75rem !important;
 }
