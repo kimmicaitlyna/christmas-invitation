@@ -89,29 +89,64 @@
 
 
         <!-- EVENT DETAILS -->
-        <div class="main-bg-event-detail vh-100 d-flex justify-content-center align-items-md-end align-items-center text-center flex-column px-5">
+        <div class="main-bg-event-detail d-flex justify-content-center align-items-md-end align-items-center text-center flex-column px-5">
             <video autoplay muted loop playsinline id="video-bg-dua">
                 <source src="../images/2.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
             
-            <div class="main-content-event">
-                <p>Tanggal: 14 Desember 2026</p>
-                <p>Waktu: 18.00 WIB</p>
-                <p>Tempat: Mbok Berek Garden Resto, Jalan Magelang km 9, Mulungan Kulon, Mlati, Sleman</p>
-                <p>Dress Code: Nuansa Merah</p>
-            <!-- GOOGLE MAPS -->
-            <div class="event-map">
-                <iframe
-                    src="https://www.google.com/maps?q=Mbok+Berek+Garden+Resto&output=embed"
-                    width="100%"
-                    height="300"
-                    style="border:0;"
-                    loading="lazy"
-                    allowfullscreen>
-                </iframe>
-            </div>
+            <div class="event-card">
+                <div class="event-header">
+                    <span class="event-subtitle">SAVE THE DATE</span>
+                    <div class="event-divider"></div>
+                </div>
 
+                <div class="event-info">
+                    <div class="event-item">
+                        <i class="bi bi-calendar-heart"></i>
+                        <div>
+                            <span class="event-label">Tanggal</span>
+                            <p>14 Desember 2026</p>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <i class="bi bi-clock"></i>
+                        <div>
+                            <span class="event-label">Waktu</span>
+                            <p>18.00 WIB</p>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <div>
+                            <span class="event-label">Tempat</span>
+                            <p>Mbok Berek Garden Resto</p>
+                            <small>Jalan Magelang km 9, Mulungan Kulon, Mlati, Sleman</small>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <i class="bi bi-palette"></i>
+                        <div>
+                            <span class="event-label">Dress Code</span>
+                            <p>Nuansa Merah</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GOOGLE MAPS -->
+                <div class="event-map">
+                    <iframe
+                        src="https://www.google.com/maps?q=Mbok+Berek+Garden+Resto&output=embed"
+                        width="100%"
+                        height="300"
+                        style="border:0;"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
             </div>
         </div>
 
@@ -153,7 +188,7 @@
                         </div>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
-                        <div>
+                        <div class="d-flex align-items-center gap-2">
                         <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselStackedIndicators" data-bs-slide="prev">
                             <span class="carousel-icon-prev" aria-hidden="true"></span>
                             <span class="visually-hidden">Previous</span>
