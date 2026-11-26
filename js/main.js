@@ -1,4 +1,3 @@
-
 // ==================================
 // GUEST PERSONALIZATION
 // ==================================
@@ -43,27 +42,19 @@ const openButton = document.getElementById("open-invitation");
 const bgMusic = document.getElementById("bg-music");
 const openingPage = document.getElementById("opening");
 const mainContent = document.getElementById("main-content");
-
-openButton.addEventListener("click", function () {
-    bgMusic.play();
-});
-
 const musicButton = document.getElementById("music-toggle");
 
-musicButton.addEventListener("click", function () {
-    if (bgMusic.paused) {
-        bgMusic.play();
-        musicButton.innerHTML = '<i class="bi bi-volume-up-fill"></i>';
-    } else {
-        bgMusic.pause();
-        musicButton.innerHTML = '<i class="bi bi-volume-mute-fill"></i>';
-    }
-});
+function updateMusicIcon() {
+    musicButton.innerHTML = bgMusic.paused
+        ? '<i class="bi bi-volume-mute-fill"></i>'
+        : '<i class="bi bi-volume-up-fill"></i>';
+}
 
-openButton.addEventListener("click", function () {
+// Open invitation
+
+openButton.addEventListener("click", async function () {
 
     openingPage.style.display = "none";
-
     mainContent.hidden = false;
 
     window.scrollTo({
@@ -71,4 +62,33 @@ openButton.addEventListener("click", function () {
         behavior: "smooth"
     });
 
+    try {
+        await bgMusic.play();
+    } catch (error) {
+        console.warn("Musik tidak dapat diputar:", error);
+    }
+
+    updateMusicIcon();
 });
+
+// Toggle music
+
+musicButton.addEventListener("click", async function () {
+
+    if (bgMusic.paused) {
+        try {
+            await bgMusic.play();
+        } catch (error) {
+            console.warn("Musik tidak dapat diputar:", error);
+        }
+    } else {
+        bgMusic.pause();
+    }
+
+    updateMusicIcon();
+});
+
+// Update icon whenever playback state changes
+
+bgMusic.addEventListener("play", updateMusicIcon);
+bgMusic.addEventListener("pause", updateMusicIcon);
