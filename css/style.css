@@ -260,6 +260,40 @@ video {
     max-width: 750px;
 }
 
+/* Scroll Indicator */
+.scroll-down-indicator {
+    position: absolute;
+    bottom: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: var(--ivory);
+    font-size: 28px;
+
+    animation: scrollDown 1.8s ease-in-out infinite;
+    cursor: pointer;
+}
+
+@keyframes scrollDown {
+    0%, 100% {
+        transform: translate(-50%, 0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translate(-50%, 10px);
+        opacity: 1;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .scroll-down-indicator {
+        bottom: 20px;
+        font-size: 25px;
+    }
+}
+
 /* =========================================
    BIBLE VERSE
 ========================================= */
