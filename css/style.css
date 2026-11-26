@@ -687,7 +687,7 @@ video {
 
 .music-button {
     position: fixed;
-    bottom: 25px;
+    bottom: 50px;
     right: 25px;
 
     width: 48px;
